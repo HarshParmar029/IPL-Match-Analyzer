@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Head-to-head record</h2>
+<form method="get">
+  <label>First team
+    <select name="a" required><option value="">Choose a team</option>
+    {% for t in teams %}<option {{ 'selected' if t == a }}>{{ t }}</option>{% endfor %}</select></label>
+  <label>Second team
+    <select name="b" required><option value="">Choose a team</option>
+    {% for t in teams %}<option {{ 'selected' if t == b }}>{{ t }}</option>{% endfor %}</select></label>
+  <button>Show record</button>
+</form>
+{% if r %}
+<table class="data">
+<tr><th>Matches played</th><td>{{ r.played }}</td></tr>
+<tr><th>{{ r.a }} won</th><td>{{ r.a_won }}</td></tr>
+<tr><th>{{ r.b }} won</th><td>{{ r.b_won }}</td></tr>
+<tr><th>No result</th><td>{{ r.no_result }}</td></tr>
+</table>
+{% endif %}
+{% endblock %}

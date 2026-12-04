@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+reports/*
+!reports/.gitkeep
+static/charts/*
+!static/charts/.gitkeep

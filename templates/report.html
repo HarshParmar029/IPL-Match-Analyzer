@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Save report</h2>
+<form method="post">
+  <label>File name <input name="filename" value="summary.txt" required></label>
+  <button>Save to reports folder</button>
+  <a class="btn" href="{{ url_for('download') }}">Download summary.txt</a>
+</form>
+<p>Use a .txt or .csv name. Preview:</p>
+<pre>{{ text }}</pre>
+{% endblock %}

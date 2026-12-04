@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}IPL Match Analyzer{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<aside>
+  <h1>IPL Match<br>Analyzer</h1>
+  <nav>
+    {% set items = [('overview','1','Dataset overview'),('teams','2','Team performance'),('toss','3','Toss analysis'),
+       ('venue','4','Venue analysis'),('players','5','Player of the Match'),('head_to_head','6','Head-to-head'),
+       ('show_charts','7','Charts'),('report','8','Save report')] %}
+    {% for ep, n, label in items %}
+    <a href="{{ url_for(ep) }}" class="{{ 'on' if request.endpoint == ep }}"><b>{{ n }}</b>{{ label }}</a>
+    {% endfor %}
+  </nav>
+</aside>
+<main>
+  {% with msgs = get_flashed_messages(with_categories=true) %}
+    {% for cat, m in msgs %}<p class="flash {{ cat }}">{{ m }}</p>{% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

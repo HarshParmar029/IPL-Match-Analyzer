@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Dataset overview</h2>
+<p class="lead">{{ ov.rows }} matches, {{ ov.columns }} columns, seasons {{ ov.seasons }}.</p>
+<h3>Columns, data types and missing values</h3>
+<div class="scroll">{{ info|safe }}</div>
+<h3>First 5 rows</h3>
+<div class="scroll">{{ head|safe }}</div>
+<h3>What was cleaned</h3>
+<ul>{% for line in ov.log %}<li>{{ line }}</li>{% endfor %}</ul>
+{% endblock %}

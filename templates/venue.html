@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Venue analysis</h2>
+<form method="get">
+  <label>Venue
+    <input name="venue" list="venues" value="{{ selected }}" placeholder="Start typing a stadium name" required>
+  </label>
+  <datalist id="venues">{% for v in venues %}<option value="{{ v }}">{% endfor %}</datalist>
+  <button>Compare</button>
+</form>
+{% if r %}
+<h3>{{ r.venue }}</h3>
+<table class="data">
+<tr><th>Matches with a winner</th><td>{{ r.total }}</td></tr>
+<tr><th>Won batting first</th><td>{{ r.bat_won }} ({{ "%.2f"|format(r.bat_pct) }}%)</td></tr>
+<tr><th>Won fielding first</th><td>{{ r.field_won }} ({{ "%.2f"|format(r.field_pct) }}%)</td></tr>
+</table>
+{% endif %}
+<h3>All venues with 10 or more matches</h3>
+<div class="scroll">{{ all_venues|safe }}</div>
+{% endblock %}

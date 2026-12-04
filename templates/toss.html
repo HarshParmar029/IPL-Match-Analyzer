@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Toss analysis</h2>
+<p class="big">{{ "%.2f"|format(t.pct) }}%</p>
+<p class="lead">of matches were won by the team that won the toss ({{ t.won }} of {{ t.total }}).</p>
+<table class="data">
+<tr><th>Matches with a winner</th><td>{{ t.total }}</td></tr>
+<tr><th>Toss winner won</th><td>{{ t.won }}</td></tr>
+<tr><th>Toss winner lost</th><td>{{ t.lost }}</td></tr>
+</table>
+<h3>By toss decision</h3>
+<table class="data"><thead><tr><th>Decision</th><th>Matches</th><th>Won</th><th>Win %</th></tr></thead>
+{% for k, v in t.by_decision.items() %}<tr><td>{{ k }}</td><td>{{ v[0] }}</td><td>{{ v[1] }}</td><td>{{ "%.2f"|format(v[2]) }}</td></tr>{% endfor %}
+</table>
+<p>A figure near 50% means the toss gives almost no advantage.</p>
+{% endblock %}

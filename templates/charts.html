@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Charts</h2>
+<figure>
+  <img src="{{ url_for('static', filename='charts/wins_bar.png') }}" alt="Bar chart of wins by each team">
+  <figcaption><b>Wins by each team.</b> {{ perf.sort_values('Won').iloc[-1]['Team'] }} has the most wins ({{ perf['Won'].max() }}). Taller bars mean more matches won over all seasons.</figcaption>
+</figure>
+<figure>
+  <img src="{{ url_for('static', filename='charts/toss_pie.png') }}" alt="Pie chart of toss winner result" style="max-width:420px">
+  <figcaption><b>Toss winner vs result.</b> The toss winner won {{ "%.1f"|format(t.pct) }}% and lost {{ "%.1f"|format(100 - t.pct) }}% of matches, so the toss alone does not decide the result.</figcaption>
+</figure>
+<figure>
+  <img src="{{ url_for('static', filename='charts/season_line.png') }}" alt="Line chart of matches per season">
+  <figcaption><b>Matches played per season.</b> From {{ s.index.min() }} to {{ s.index.max() }}; the busiest season had {{ s.max() }} matches (season {{ s.idxmax() }}).</figcaption>
+</figure>
+{% endblock %}

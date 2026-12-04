@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Team performance</h2>
+<p class="lead">Only matches with a winner are counted. Sorted by win percentage.</p>
+<div class="scroll">{{ perf|safe }}</div>
+{% endblock %}
